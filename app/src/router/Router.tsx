@@ -5,6 +5,7 @@ import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 import Top from "@/pages/Top";
 import Category from "@/pages/Category";
 import PostDetail from "@/pages/PostDetail";
+import Portfolio from "@/pages/Portfolio";
 import Admin from "@/pages/Admin";
 import Login from "@/pages/Login";
 import SignUp from "@/pages/SignUp";
@@ -68,6 +69,7 @@ const Router = () => {
       <Route path="/" element={<Top />} />
       <Route path="/category/:category" element={<Category />} />
       <Route path="/posts/:id" element={<PostDetail />} />
+      <Route path="/portfolio" element={<Portfolio />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/password/reset" element={<PasswordResetRequest />} />
