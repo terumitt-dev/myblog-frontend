@@ -23,9 +23,20 @@ describe("Portfolio page", () => {
   it("/portfolio で、見出しと各セクションを表示する", () => {
     renderAt("/portfolio");
     expect(screen.getByRole("heading", { level: 1, name: "てるみっと" })).toBeInTheDocument();
-    for (const name of ["現場の困りごとを形にした例", "作って、運用し続けているもの", "AI との開発", "経歴", "スキル", "連絡"]) {
+    for (const name of ["現場の困りごとを形にした例", "作っているもの", "AI との開発", "経歴", "スキル", "連絡"]) {
       expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     }
+  });
+
+  it("作品の状態 (公開中 / 開発中 / 開発の初期) をバッジで示す", () => {
+    renderAt("/portfolio");
+    const works = screen.getByRole("heading", { level: 2, name: "作っているもの" }).closest("section")!;
+    // 公開中は myblog と kanji-note、開発中は bokke-soul と ScissAIhands、開発の初期はミツアミ
+    expect(within(works).getAllByText("公開中").length).toBeGreaterThanOrEqual(2);
+    expect(within(works).getAllByText("開発中").length).toBeGreaterThanOrEqual(2);
+    expect(within(works).getAllByText("開発の初期").length).toBeGreaterThanOrEqual(1);
+    // ミツアミは、動いているとは読めないようにする
+    expect(within(works).getByText(/動くのはヘルスチェックだけ/)).toBeInTheDocument();
   });
 
   it("外部リンクは新しいタブで開き、opener を渡さない", () => {

@@ -61,6 +61,8 @@ const CASES: Case[] = [
 // いちばん見てほしい作品
 const FEATURED = {
   title: "myblog（このブログ）",
+  status: "released" as Status,
+  statusNote: "本番で運用しています",
   url: "https://go-lilaregard.com",
   summary: "アプリもインフラも CI/CD も監視も、全部自分で作って、本番で運用しています。",
   tech: ["Rails", "React", "TypeScript", "Go", "AWS", "Kubernetes", "Terraform", "Cloudflare Tunnel", "Drone CI", "Prometheus"],
@@ -76,25 +78,75 @@ const FEATURED = {
   ] as LinkItem[],
 };
 
-const WORKS: { title: string; summary: string; tech: string[]; link: LinkItem }[] = [
+// 状態: released = 公開中 (誰でも使える) / building = 開発中 (手元で動く。公開前) / early = 開発の初期 (雛形や設計の段階)
+type Status = "released" | "building" | "early";
+
+const STATUS_LABEL: Record<Status, string> = {
+  released: "公開中",
+  building: "開発中",
+  early: "開発の初期",
+};
+
+const STATUS_HINT: Record<Status, string> = {
+  released: "誰でも使える",
+  building: "手元で動く。公開はまだ",
+  early: "設計と雛形の段階",
+};
+
+type Work = {
+  title: string;
+  status: Status;
+  statusNote: string;
+  summary: string;
+  techLabel?: string;
+  tech: string[];
+  links: LinkItem[];
+};
+
+// myblog の次に並べる作品 (myblog は FEATURED で大きく見せる)
+const WORKS: Work[] = [
   {
-    title: "ミツアミ",
-    summary: "「理性」「感情」「本能」の 3 つの AI が賛成・反対を出して、多数決で答えを返す仕組み。ユニットごとに言語も推論の仕組みもバラバラ。",
-    tech: ["Rails", "React", "Python", "PyTorch", "Go", "llama.cpp", "Rust", "ONNX Runtime"],
-    link: { label: "mitsuami-backend", href: "https://github.com/terumitt-dev/mitsuami-backend" },
+    title: "kanji-note（幹事ノート）",
+    status: "released",
+    statusNote: "誰でも使えます。ログイン不要",
+    summary: "飲み会の幹事向けの Web アプリ。日程調整の投票、お知らせ文づくり、傾斜つきの割り勘と集金チェックまで。回答は幹事自身の Google スプレッドシートに入ります。",
+    tech: ["TypeScript", "Google Apps Script", "静的サイト"],
+    links: [
+      { label: "kanji.go-lilaregard.com", href: "https://kanji.go-lilaregard.com/" },
+      { label: "リポジトリ", href: "https://github.com/terumitt-dev/kanji-note" },
+    ],
   },
   {
     title: "bokke-soul",
-    summary: "建設や測量の現場で使う点群データで作った、歩き回れるソウルライク風の探索ゲーム。",
+    status: "building",
+    statusNote: "手元で歩き回れます。公開・配布はこれから",
+    summary: "建設や測量の現場で使う点群データで作る、ソウルライク風の探索ゲーム。篝火で休む、剣と回避で戦う、までは動いています。",
     tech: ["Godot", "GDScript", "Python", "点群"],
-    link: { label: "bokke-soul", href: "https://github.com/terumitt-dev/bokke-soul" },
+    links: [{ label: "リポジトリ", href: "https://github.com/terumitt-dev/bokke-soul" }],
+  },
+  {
+    title: "ScissAIhands",
+    status: "building",
+    statusNote: "手元の Mac で使える機能があります。未確認の部分は README に書いています",
+    summary: "Final Cut Pro の編集を、Claude Code や Codex から MCP 経由で手伝わせるツール。素材の音と動きから見せ場の候補を拾い、マーカーやスローを入れた下書きの FCPXML を作ります。仕上げは人が FCP で行い、処理は手元の Mac で完結します。",
+    tech: ["Python", "MCP", "ffmpeg", "FCPXML"],
+    links: [{ label: "リポジトリ", href: "https://github.com/terumitt-dev/scissaihands" }],
+  },
+  {
+    title: "ミツアミ",
+    status: "early",
+    statusNote: "動くのはヘルスチェックだけ。多数決と AI の推論はこれから",
+    summary: "「理性」「感情」「本能」の 3 つの AI が賛成・反対を出して、多数決で答えを返す仕組みを作ろうとしています。ユニットごとに、言語も推論の仕組みも変える設計です。",
+    techLabel: "予定の構成",
+    tech: ["Rails", "React", "Python", "Go", "Rust"],
+    links: [{ label: "司令塔のリポジトリ", href: "https://github.com/terumitt-dev/mitsuami-backend" }],
   },
 ];
 
 const AI_PRACTICES: { icon: string; label: string; body: string }[] = [
   { icon: "🧭", label: "一緒に作る", body: "設計、実装、調査は Claude Code と一緒に。本番の手順も、まず手元で試してから流す。" },
   { icon: "🔍", label: "2 つの AI でレビュー", body: "PR を出すと Claude と Codex がレビュー。両方 OK のときだけ自動で承認、マージは自分。" },
-  { icon: "🧠", label: "AI を組み込む", body: "ミツアミでは PyTorch、llama.cpp、ONNX Runtime のモデルを、別々の言語のサービスで動かす。" },
+  { icon: "🧠", label: "AI を組み込む", body: "クラウド型の AI（Claude Code など）を道具として使っています。ScissAIhands は、Claude Code や Codex から使えるツール（MCP）として作っています。ミツアミは、手元で動く AI とクラウドの AI を組み合わせる形を目指していて、今は設計の段階です。" },
   { icon: "🔐", label: "決めるのは自分", body: "パスワードや鍵は AI に渡さない。本番に響く操作は、中身を自分で見てから実行する。" },
 ];
 
@@ -113,7 +165,7 @@ const SKILLS: { area: string; items: string[] }[] = [
   { area: "フレームワーク", items: ["Ruby on Rails", "React", "FastAPI", "axum", "Godot"] },
   { area: "インフラ", items: ["AWS", "Kubernetes", "Terraform", "Cloudflare", "Docker", "PostgreSQL"] },
   { area: "CI/CD・監視", items: ["Drone CI", "GitHub Actions", "Prometheus", "Grafana"] },
-  { area: "AI", items: ["Claude Code", "Codex", "PyTorch", "llama.cpp", "ONNX Runtime"] },
+  { area: "AI", items: ["Claude Code", "Codex", "MCP"] },
   { area: "業務の自動化", items: ["Excel VBA", "Google Apps Script"] },
 ];
 
@@ -165,6 +217,27 @@ const Chip = ({ children, tone = "in" }: { children: ReactNode; tone?: "on" | "i
     )}
   >
     {children}
+  </span>
+);
+
+const STATUS_STYLE: Record<Status, string> = {
+  released:
+    "border-green-300 bg-green-100 text-green-800 dark:border-[#5dff8f]/40 dark:bg-[#5dff8f]/15 dark:text-[#5dff8f]",
+  building:
+    "border-purple-300 bg-purple-100 text-purple-800 dark:border-[#e9a8ff]/40 dark:bg-[#e879f9]/15 dark:text-[#f3c6ff]",
+  early:
+    "border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-300/40 dark:bg-amber-300/15 dark:text-amber-200",
+};
+
+const StatusBadge = ({ status }: { status: Status }) => (
+  <span
+    className={cn(
+      "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold",
+      STATUS_STYLE[status],
+    )}
+  >
+    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+    {STATUS_LABEL[status]}
   </span>
 );
 
@@ -290,16 +363,29 @@ const Portfolio = () => {
           </div>
         </Section>
 
-        <Section id="portfolio-works" eyebrow="Works" title="作って、運用し続けているもの">
+        <Section id="portfolio-works" eyebrow="Works" title="作っているもの">
+          <ul aria-label="状態の見かた" className={cn("flex flex-wrap gap-x-6 gap-y-2 text-sm", onBody)}>
+            {(Object.keys(STATUS_LABEL) as Status[]).map((st) => (
+              <li key={st} className="flex items-center gap-2">
+                <StatusBadge status={st} />
+                <span>{STATUS_HINT[st]}</span>
+              </li>
+            ))}
+          </ul>
+
           <div id="works" className="space-y-4 scroll-mt-8">
             <article className={cn(panel, "p-6 sm:p-8 dark:border-[#5dff8f]/30")}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className={cn("text-2xl font-bold", inHeading)}>{FEATURED.title}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className={cn("text-2xl font-bold", inHeading)}>{FEATURED.title}</h3>
+                  <StatusBadge status={FEATURED.status} />
+                </div>
                 <ExternalLink href={FEATURED.url} className={cn(inLink, "text-sm")}>
                   go-lilaregard.com
                 </ExternalLink>
               </div>
-              <p className={cn("mt-2", inBody)}>{FEATURED.summary}</p>
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{FEATURED.statusNote}</p>
+              <p className={cn("mt-3", inBody)}>{FEATURED.summary}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {FEATURED.tech.map((t) => (
                   <Chip key={t}>{t}</Chip>
@@ -335,17 +421,26 @@ const Portfolio = () => {
                   key={w.title}
                   className={cn(panel, "p-6 flex flex-col gap-3 hover:border-green-300 dark:hover:border-[#5dff8f]/40 transition-colors")}
                 >
-                  <h3 className={cn("text-xl font-bold", inHeading)}>{w.title}</h3>
-                  <p className={cn("text-sm leading-relaxed", inBody)}>{w.summary}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {w.tech.map((t) => (
-                      <Chip key={t}>{t}</Chip>
-                    ))}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className={cn("text-xl font-bold", inHeading)}>{w.title}</h3>
+                    <StatusBadge status={w.status} />
                   </div>
-                  <p className="mt-auto text-sm">
-                    <ExternalLink href={w.link.href} className={inLink}>
-                      {w.link.label}
-                    </ExternalLink>
+                  <p className="-mt-1 text-xs text-gray-500 dark:text-gray-400">{w.statusNote}</p>
+                  <p className={cn("text-sm leading-relaxed", inBody)}>{w.summary}</p>
+                  <div>
+                    {w.techLabel && <p className="mb-1 text-xs text-gray-500 dark:text-gray-400">{w.techLabel}</p>}
+                    <div className="flex flex-wrap gap-2">
+                      {w.tech.map((t) => (
+                        <Chip key={t}>{t}</Chip>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-auto text-sm space-x-4">
+                    {w.links.map((l) => (
+                      <ExternalLink key={l.href} href={l.href} className={inLink}>
+                        {l.label}
+                      </ExternalLink>
+                    ))}
                   </p>
                 </article>
               ))}
