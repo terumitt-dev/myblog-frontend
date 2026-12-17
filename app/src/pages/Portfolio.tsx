@@ -45,7 +45,7 @@ const CASES: Case[] = [
     tag: "個人開発 / TypeScript、GAS",
     title: "kanji-note（幹事ノート）",
     problem: "自分が幹事をしたとき、日程調整と集金に手間取った。",
-    action: "候補日の投票、お知らせ文づくり、傾斜つきの割り勘と集金チェックができる Web アプリを作った。参加する人はログインいらず。",
+    action: "候補日の投票、アレルギーや食べたいものの聞き取り、お知らせ文づくり、傾斜つきの割り勘と集金チェックができる Web アプリを作った。参加する人はログインいらず。",
     result: "公開して使えるようにしている。回答は幹事自身の Google スプレッドシートに入る。",
     link: { label: "kanji.go-lilaregard.com", href: "https://kanji.go-lilaregard.com/" },
   },
@@ -109,7 +109,7 @@ const WORKS: Work[] = [
     title: "kanji-note（幹事ノート）",
     status: "released",
     statusNote: "誰でも使えます。ログイン不要",
-    summary: "飲み会の幹事向けの Web アプリ。日程調整の投票、お知らせ文づくり、傾斜つきの割り勘と集金チェックまで。回答は幹事自身の Google スプレッドシートに入ります。",
+    summary: "飲み会の幹事向けの Web アプリ。日程調整の投票、アレルギーや食べたいものの聞き取り、お知らせ文づくり、傾斜つきの割り勘と集金チェックまで。回答は幹事自身の Google スプレッドシートに入ります。",
     tech: ["TypeScript", "Google Apps Script", "静的サイト"],
     links: [
       { label: "kanji.go-lilaregard.com", href: "https://kanji.go-lilaregard.com/" },
@@ -120,7 +120,7 @@ const WORKS: Work[] = [
     title: "bokke-soul",
     status: "building",
     statusNote: "手元で歩き回れます。公開・配布はこれから",
-    summary: "建設や測量の現場で使う点群データで作る、ソウルライク風の探索ゲーム。篝火で休む、剣と回避で戦う、までは動いています。",
+    summary: "建設や測量の現場で使う点群データで作る、ソウルライク風の探索ゲーム。篝火で休む、剣と回避で戦う、夜に湧く敵、点群から立てた木、地域をまたいで歩ける世界、までは動いています。",
     tech: ["Godot", "GDScript", "Python", "点群"],
     links: [{ label: "リポジトリ", href: "https://github.com/terumitt-dev/bokke-soul" }],
   },
@@ -128,7 +128,7 @@ const WORKS: Work[] = [
     title: "ScissAIhands",
     status: "building",
     statusNote: "手元の Mac で使える機能があります。未確認の部分は README に書いています",
-    summary: "Final Cut Pro の編集を、Claude Code や Codex から MCP 経由で手伝わせるツール。素材の音と動きから見せ場の候補を拾い、マーカーやスローを入れた下書きの FCPXML を作ります。仕上げは人が FCP で行い、処理は手元の Mac で完結します。",
+    summary: "Final Cut Pro の編集を、Claude Code や Codex から MCP 経由で手伝わせるツール。素材の音と動きから見せ場の候補を拾い、マーカーやスローを入れた下書きの FCPXML を作ります。過去の編集のくせを当てはめることもできます。仕上げは人が FCP で行い、処理は手元の Mac で完結します。画面アプリも作っているところです。",
     tech: ["Python", "MCP", "ffmpeg", "FCPXML"],
     links: [{ label: "リポジトリ", href: "https://github.com/terumitt-dev/scissaihands" }],
   },
@@ -161,8 +161,8 @@ const CAREER: { period: string; body: string; current?: boolean }[] = [
 ];
 
 const SKILLS: { area: string; items: string[] }[] = [
-  { area: "言語", items: ["Ruby", "TypeScript", "Go", "Python", "Rust", "GDScript"] },
-  { area: "フレームワーク", items: ["Ruby on Rails", "React", "FastAPI", "axum", "Godot"] },
+  { area: "言語", items: ["Ruby", "TypeScript", "Go", "Python", "GDScript"] },
+  { area: "フレームワーク", items: ["Ruby on Rails", "React", "Godot"] },
   { area: "インフラ", items: ["AWS", "Kubernetes", "Terraform", "Cloudflare", "Docker", "PostgreSQL"] },
   { area: "CI/CD・監視", items: ["Drone CI", "GitHub Actions", "Prometheus", "Grafana"] },
   { area: "AI", items: ["Claude Code", "Codex", "MCP"] },
