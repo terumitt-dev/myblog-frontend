@@ -70,6 +70,7 @@ const FEATURED = {
     { title: "踏み台をやめた", body: "接続を AWS Systems Manager にまとめて、入口を減らした。お金も浮いた。" },
     { title: "安さより手間の少なさ", body: "安いのは NAT インスタンス。でも AWS のおすすめで手間も少ない NAT Gateway を残した。" },
     { title: "本番の前に予行", body: "PostgreSQL の更新を手元で試して、本番で失敗する箇所を先に直した。ついでにディスクも暗号化。" },
+    { title: "サポートが終わる前に入口を移した", body: "使っていた入口（Ingress NGINX）が公式にサポート終了。Traefik に移した。本番と同じ設定を手元で試して、戻せる形で並行稼働させてから切り替えた。" },
   ],
   links: [
     { label: "backend", href: "https://github.com/terumitt-dev/myblog-backend" },
@@ -392,7 +393,7 @@ const Portfolio = () => {
                 ))}
               </div>
               <p className={cn("mt-6 text-sm font-semibold", inGreen)}>運用で悩んで決めたこと</p>
-              <ol className="mt-3 grid gap-3 md:grid-cols-3">
+              <ol className="mt-3 grid gap-3 md:grid-cols-2">
                 {FEATURED.decisions.map((d, i) => (
                   <li
                     key={d.title}
