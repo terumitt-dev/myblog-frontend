@@ -39,6 +39,15 @@ describe("Portfolio page", () => {
     expect(within(works).getByText(/動くのはヘルスチェックだけ/)).toBeInTheDocument();
   });
 
+  it("myblog の「運用で悩んで決めたこと」を 4 つ並べる (入口の移行を含む)", () => {
+    renderAt("/portfolio");
+    const works = screen.getByRole("heading", { level: 2, name: "作っているもの" }).closest("section")!;
+    const list = within(works).getByText("運用で悩んで決めたこと").nextElementSibling as HTMLElement;
+    expect(within(list).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(list).getByText("サポートが終わる前に入口を移した")).toBeInTheDocument();
+    expect(within(list).getByText(/Traefik に移した/)).toBeInTheDocument();
+  });
+
   it("外部リンクは新しいタブで開き、opener を渡さない", () => {
     renderAt("/portfolio");
     const x = screen.getByRole("link", { name: "X（@terumitt_7101）" });
